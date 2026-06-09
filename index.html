@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lulu Is Epi Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+@font-face {
+  font-family: "Capricus";
+  src: url("capricus3d.ttf") format("truetype");
+}
+
+:root {
+  --fucsia:      #ff2e9f;
+  --fucsia-soft: #ff6ec7;
+  --negro:       #050507;
+  --gris:        #1a0012;
+  --sidebar-w:   240px;
+  --titlebar-h:  50px;
+  --taskbar-h:   62px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: var(--negro);
+  color: white;
+  cursor: none;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,46,159,.05) 0px, rgba(255,46,159,.05) 2px, transparent 2px, transparent 12px),
+    repeating-linear-gradient(-45deg, rgba(255,110,199,.05) 0px, rgba(255,110,199,.05) 2px, transparent 2px, transparent 14px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* CURSOR */
+#heart-cursor {
+  position: fixed; width: 24px; height: 24px;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%,-50%);
+  filter: drop-shadow(0 0 6px #ff2e9f);
+  animation: heartPulse 1.4s infinite;
+}
+@keyframes heartPulse { 0%,100%{scale:1} 50%{scale:1.15} }
+
+.trail {
+  position: fixed; font-size: 14px; color: var(--fucsia);
+  pointer-events: none; user-select: none;
+  animation: trailAnim 1s forwards; z-index: 99998;
+}
+@keyframes trailAnim {
+  0%   { opacity:1; transform: translateY(0) scale(1); }
+  100% { opacity:0; transform: translateY(-24px) scale(1.4); }
+}
+
+/* BOOT */
+.boot {
+  position: fixed; inset: 0; background: var(--negro);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; z-index: 9999;
+}
+.boot-title {
+  color: var(--fucsia); font-family: "Capricus";
+  font-size: clamp(1.8rem,5vw,4rem);
+  text-shadow: 0 0 15px var(--fucsia);
+  margin-bottom: 40px; text-align: center; padding: 0 20px;
+}
+.boot-box  { width: min(280px, 80vw); }
+.boot-text { font-size:.8rem; color: var(--fucsia-soft); margin-bottom: 8px; }
+.progress  { width:100%; height:18px; background:#111; border:2px solid var(--fucsia); overflow:hidden; border-radius: 20px; }
+.progress-bar {
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--fucsia),#fff,var(--fucsia));
+  animation: loadBar 3.2s linear forwards;
+  border-radius: 20px;
+}
+@keyframes loadBar { to { width:100%; } }
+.boot.hide { animation: fadeOut .6s forwards; pointer-events: none; }
+@keyframes fadeOut { to { opacity:0; visibility:hidden; } }
+
+/* Motas corazones del boot */
+.boot-sparks {
+  position: fixed; inset: 0;
+  pointer-events: none; overflow: hidden;
+  z-index: 9998;
+}
+.boot-sparks span {
+  position: absolute;
+  color: var(--fucsia);
+  opacity: 0;
+  animation: bootSpark 3s ease-in-out infinite;
+}
+.boot-sparks span:nth-child(1)  { left:5%;  top:15%; font-size:22px; animation-delay:0s;    }
+.boot-sparks span:nth-child(2)  { left:88%; top:10%; font-size:14px; animation-delay:.5s;   }
+.boot-sparks span:nth-child(3)  { left:20%; top:80%; font-size:18px; animation-delay:1s;    }
+.boot-sparks span:nth-child(4)  { left:75%; top:75%; font-size:12px; animation-delay:1.5s;  }
+.boot-sparks span:nth-child(5)  { left:50%; top:5%;  font-size:20px; animation-delay:.3s;   }
+.boot-sparks span:nth-child(6)  { left:93%; top:45%; font-size:16px; animation-delay:2s;    }
+.boot-sparks span:nth-child(7)  { left:3%;  top:55%; font-size:12px; animation-delay:2.5s;  }
+.boot-sparks span:nth-child(8)  { left:40%; top:90%; font-size:18px; animation-delay:.8s;   }
+.boot-sparks span:nth-child(9)  { left:65%; top:25%; font-size:14px; animation-delay:1.8s;  }
+.boot-sparks span:nth-child(10) { left:30%; top:40%; font-size:10px; animation-delay:2.2s;  }
+.boot-sparks span:nth-child(11) { left:80%; top:88%; font-size:20px; animation-delay:.1s;   }
+.boot-sparks span:nth-child(12) { left:15%; top:30%; font-size:13px; animation-delay:1.3s;  }
+@keyframes bootSpark {
+  0%   { opacity:0; transform: translateY(0)    scale(.7); }
+  35%  { opacity:.85; }
+  100% { opacity:0; transform: translateY(-30px) scale(1.3); }
+}
+
+/* MAIN */
+.main {
+  opacity: 0; transition: opacity .8s ease;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 20px 12px calc(var(--taskbar-h) + 20px);
+  position: relative; z-index: 1;
+}
+.main.show { opacity: 1; }
+
+/* WINDOW */
+.window {
+  width: 100%; max-width: 1100px;
+  border: 6px solid var(--fucsia);
+  box-shadow: 8px 8px 0 var(--fucsia-soft);
+  display: flex;
+  background: var(--gris);
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  min-height: 600px;
+}
+
+/* TITLEBAR */
+.titlebar {
+  position: absolute; top:0; left:0; right:0;
+  height: var(--titlebar-h);
+  background: linear-gradient(to bottom, var(--fucsia-soft), var(--fucsia));
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 12px; z-index: 10; border-radius: 6px 6px 0 0;
+}
+.site-title {
+  font-family: "Capricus";
+  font-size: clamp(13px,2.5vw,26px);
+  color: white; text-shadow: 0 0 8px rgba(0,0,0,.4);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: calc(100% - 90px);
+  margin-left: 50px;
+}
+
+/* LOGO */
+.logo-floating {
+  position: absolute; top:0; left:0;
+  width:80px; height:80px; z-index:20;
+  border-radius:50%; border:4px solid var(--fucsia);
+  box-shadow:0 0 25px var(--fucsia),0 0 40px var(--fucsia-soft);
+  background:var(--negro);
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+}
+.logo-floating img { width:100%; height:100%; border-radius:50%; object-fit:cover; }
+
+/* SIDEBAR — desktop: columna normal dentro del window */
+.profile {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: #0b0007;
+  border-right: 2px solid var(--fucsia-soft);
+  padding: 16px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  margin-top: var(--titlebar-h);
+  overflow-y: auto;
+  /* en desktop NO es fixed */
+  position: relative;
+  z-index: auto;
+}
+.profile-pic {
+  width:90px; height:90px; border-radius:50%;
+  border:3px solid var(--fucsia); box-shadow:0 0 15px var(--fucsia);
+  object-fit:cover; flex-shrink:0;
+}
+.profile h3 { font-family:"Capricus"; color:var(--fucsia); font-size:15px; text-align:center; }
+.bio { font-size:12px; line-height:1.6; text-align:justify; max-width:200px; letter-spacing:.4px; }
+
+/* TABS */
+.tabs { display:flex; flex-direction:column; gap:8px; width:100%; margin-top:8px; }
+.tabs button {
+  background:var(--negro); color:var(--fucsia);
+  border:2px solid var(--fucsia-soft); padding:10px 6px;
+  cursor:pointer; box-shadow:3px 3px 0 var(--fucsia-soft);
+  font-family:"Capricus"; font-size:13px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+  text-align:center; border-radius:4px;
+}
+.tabs button:hover, .tabs button.active {
+  background:var(--fucsia); color:black;
+  transform:scale(1.05); box-shadow:0 0 15px var(--fucsia);
+}
+
+/* PANEL */
+.panel {
+  flex:1; padding:22px 18px;
+  margin-top: var(--titlebar-h);
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+}
+/* Scrollbar solo en prices — se activa con clase */
+.panel.prices-scroll::-webkit-scrollbar       { width: 8px; }
+.panel.prices-scroll::-webkit-scrollbar-track { background: #0a0008; border-radius: 6px; }
+.panel.prices-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+    rgba(255,110,199,.3) 0%,
+    rgba(255,46,159,1)  25%,
+    rgba(255,200,230,1) 50%,
+    rgba(255,46,159,1)  75%,
+    rgba(255,110,199,.3) 100%
+  );
+  border-radius: 6px;
+  box-shadow: inset 1px 0 3px rgba(255,255,255,.4), 0 0 8px rgba(255,46,159,.7);
+  border: 1px solid rgba(255,110,199,.3);
+}
+.panel.prices-scroll { scrollbar-width: thin; scrollbar-color: #ff2e9f #0a0008; }
+
+.panel h2 { color:var(--fucsia-soft); margin-bottom:14px; font-family:"Capricus"; font-size:clamp(14px,2vw,20px); }
+
+/* OPEN MENU BTN — oculto en desktop */
+.open-menu-btn { display: none; }
+
+/* BACK BTN */
+.back-btn {
+  display: none;
+  align-items: center; gap: 6px;
+  margin-bottom: 14px;
+  background: transparent;
+  color: var(--fucsia-soft);
+  border: 1px solid var(--fucsia-soft);
+  padding: 6px 14px;
+  font-family: "Capricus"; font-size: 11px;
+  cursor: pointer; border-radius: 4px;
+  opacity: .75;
+  transition: opacity .2s, color .2s, border-color .2s;
+}
+.back-btn:active { opacity: 1; color: var(--fucsia); border-color: var(--fucsia); }
+
+/* Botón cerrar drawer — siempre oculto salvo dentro del drawer en móvil */
+#close-drawer-btn {
+  display: none !important;
+  width: 100%;
+  background: var(--negro);
+  color: var(--fucsia);
+  border: 2px solid var(--fucsia-soft);
+  padding: 10px 6px;
+  font-family: "Capricus"; font-size: 13px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--fucsia-soft);
+  border-radius: 4px;
+  text-align: center;
+  margin-top: 4px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+#close-drawer-btn:hover, #close-drawer-btn:active {
+  background: var(--fucsia); color: black;
+  transform: scale(1.05); box-shadow: 0 0 15px var(--fucsia);
+}
+.profile.drawer #close-drawer-btn { display: flex !important; justify-content: center; }
+
+/* PRICE LIST */
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.price-section {
+  border-bottom: 1px solid rgba(255,46,159,.2);
+  padding: 10px 0 8px;
+}
+.price-section:last-child { border-bottom: none; }
+.price-section-header {
+  font-family: "Capricus";
+  font-size: 15px;
+  color: var(--fucsia);
+  margin-bottom: 6px;
+  letter-spacing: .5px;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--fucsia-soft);
+  padding: 3px 0;
+  transition: background .15s;
+}
+.price-row:hover { color: white; }
+.price-row.highlight {
+  color: white;
+}
+.price-row.highlight .price-val {
+  color: var(--fucsia);
+}
+.dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(255,110,199,.35);
+  margin: 0 5px;
+  position: relative;
+  top: -3px;
+}
+.price-val {
+  white-space: nowrap;
+  color: white;
+  font-size: 11px;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* WELCOME SCREEN */
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: calc(100% - 20px);
+  padding: 20px 10px;
+  position: relative;
+  gap: 10px;
+}
+.welcome-avatar {
+  position: relative;
+  width: min(110px, 22vw);
+  aspect-ratio: 1 / 1;
+  margin-bottom: 4px;
+}
+.welcome-avatar img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--fucsia);
+  box-shadow: 0 0 20px var(--fucsia), 0 0 40px rgba(255,46,159,.3);
+  object-fit: cover;
+  display: block;
+  animation: welcomePulse 3s ease-in-out infinite;
+}
+@keyframes welcomePulse {
+  0%,100% { box-shadow: 0 0 20px var(--fucsia), 0 0 40px rgba(255,46,159,.3); }
+  50%      { box-shadow: 0 0 30px var(--fucsia), 0 0 60px rgba(255,46,159,.5); }
+}
+.welcome-ring {
+  position: absolute; inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,110,199,.4);
+  animation: ringRotate 8s linear infinite;
+}
+.welcome-ring::before {
+  content: "✦";
+  position: absolute; top: -8px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px; color: var(--fucsia);
+}
+@keyframes ringRotate { to { transform: rotate(360deg); } }
+
+.welcome-name {
+  font-family: "Capricus";
+  font-size: clamp(18px, 3vw, 28px);
+  color: var(--fucsia);
+  text-shadow: 0 0 15px var(--fucsia);
+  animation: fadeSlideUp .6s ease both;
+}
+.welcome-tagline {
+  font-size: 10px;
+  color: var(--fucsia-soft);
+  opacity: .8;
+  letter-spacing: .8px;
+  animation: fadeSlideUp .6s .1s ease both;
+}
+.welcome-divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--fucsia), transparent);
+  animation: fadeSlideUp .6s .2s ease both;
+}
+.welcome-desc {
+  font-size: 11px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.7);
+  animation: fadeSlideUp .6s .3s ease both;
+}
+@keyframes fadeSlideUp {
+  from { opacity:0; transform: translateY(10px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* Destellos flotantes */
+.welcome-sparks {
+  position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden;
+}
+.welcome-sparks span {
+  position: absolute;
+  font-size: 14px;
+  color: var(--fucsia);
+  opacity: 0;
+  animation: sparkFloat 4s ease-in-out infinite;
+}
+.welcome-sparks span:nth-child(1) { left:8%;  top:20%; animation-delay:0s;    font-size:10px; }
+.welcome-sparks span:nth-child(2) { left:85%; top:15%; animation-delay:.7s;   font-size:16px; }
+.welcome-sparks span:nth-child(3) { left:15%; top:70%; animation-delay:1.4s;  font-size:12px; }
+.welcome-sparks span:nth-child(4) { left:78%; top:65%; animation-delay:2.1s;  font-size:9px;  }
+.welcome-sparks span:nth-child(5) { left:50%; top:88%; animation-delay:.35s;  font-size:14px; }
+.welcome-sparks span:nth-child(6) { left:92%; top:45%; animation-delay:1.75s; font-size:11px; }
+.welcome-sparks span:nth-child(7) { left:5%;  top:50%; animation-delay:2.5s;  font-size:13px; }
+.welcome-sparks span:nth-child(8) { left:40%; top:5%;  animation-delay:3s;    font-size:10px; }
+@keyframes sparkFloat {
+  0%   { opacity:0; transform: translateY(0)    scale(.8); }
+  40%  { opacity:.9; }
+  100% { opacity:0; transform: translateY(-22px) scale(1.2); }
+}
+/* WORKS GALLERY */
+.works-gallery {
+  columns: 3 160px;
+  column-gap: 10px;
+  padding: 6px 0;
+  width: 100%;
+}
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 10px;
+  border: 2px solid var(--fucsia);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--negro);
+  box-shadow: 0 0 12px rgba(255,46,159,.35);
+  cursor: pointer;
+  transition: box-shadow .2s, transform .2s, border-color .2s;
+  display: block;
+  text-decoration: none;
+}
+.gallery-item:hover {
+  box-shadow: 0 0 28px var(--fucsia);
+  transform: translateY(-3px) scale(1.02);
+  border-color: var(--fucsia-soft);
+}
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 6px rgba(255,46,159,.3));
+}
+@media (max-width: 768px) {
+  .works-gallery { columns: 2 130px; }
+}
+@media (max-width: 390px) {
+  .works-gallery { columns: 1; }
+}
+
+/* LIGHTBOX */
+#lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.88);
+  z-index: 99990;
+  align-items: center; justify-content: center;
+  cursor: pointer;
+}
+#lightbox.open { display: flex; animation: lbFadeIn .2s ease; }
+@keyframes lbFadeIn { from { opacity:0; } to { opacity:1; } }
+#lightbox img {
+  max-width: 90vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border: 2px solid var(--fucsia);
+  border-radius: 8px;
+  box-shadow: 0 0 40px var(--fucsia), 0 0 80px rgba(255,46,159,.3);
+  animation: lbPop .25s cubic-bezier(.68,-.55,.27,1.55);
+}
+@keyframes lbPop { from { transform: scale(.85); } to { transform: scale(1); } }
+
+/* PRICES */
+.price-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px,1fr)); gap:14px; }
+.price-card {
+  border:2px solid var(--fucsia); padding:12px; border-radius:8px;
+  background:var(--gris); color:var(--fucsia-soft); box-shadow:3px 3px 0 var(--fucsia-soft);
+}
+.price-card h3 { margin-bottom:8px; color:var(--fucsia); font-family:"Capricus"; font-size:13px; }
+.price-card table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.price-card table td { border:1px solid var(--fucsia-soft); padding:4px 6px; font-size:11px; vertical-align:middle; }
+.price-card table td:last-child { text-align:center; width:38%; }
+
+/* PRINTING POPUP */
+#printing-popup {
+  position: fixed;
+  top: 50%;
+  right: 60px;
+  transform: scale(0) translateY(-50%);
+  transform-origin: right center;
+  background: linear-gradient(145deg,#1a0012,#050507);
+  border: 2px solid var(--fucsia);
+  border-radius: 10px;
+  box-shadow: 0 0 20px var(--fucsia);
+  width: 280px;
+  z-index: 600;
+  color: var(--fucsia-soft);
+  text-align: center;
+  transition: transform .4s cubic-bezier(.68,-.55,.27,1.55);
+  user-select: none;
+}
+#printing-popup.show { transform: scale(1) translateY(-50%); }
+#printing-popup.dragging { transition: none; box-shadow: 0 0 30px var(--fucsia), 0 0 60px rgba(255,46,159,.3); }
+
+/* Titlebar del popup — zona de drag */
+#printing-popup .popup-bar {
+  background: linear-gradient(to right, var(--fucsia), var(--fucsia-soft));
+  border-radius: 8px 8px 0 0;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+}
+#printing-popup .popup-bar:active { cursor: grabbing; }
+#printing-popup .popup-bar-title {
+  font-family: "Capricus"; font-size: 12px;
+  color: black; letter-spacing: .3px;
+}
+#printing-popup .popup-close {
+  background: black;
+  border: 1px solid rgba(255,255,255,.3);
+  color: var(--fucsia);
+  font-size: 11px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+#printing-popup .popup-close:hover { background: var(--fucsia); color: black; }
+
+#printing-popup .popup-body { padding: 14px 16px; }
+#printing-popup h3 { font-family:"Capricus"; font-size:13px; color:var(--fucsia); margin-bottom:10px; }
+#printing-popup table { width:100%; border-collapse:collapse; }
+#printing-popup table td { border:1px solid var(--fucsia-soft); padding:6px 8px; font-size:12px; }
+#printing-popup table td:last-child { text-align:center; }
+
+/* Resize handle — esquina inferior derecha */
+#popup-resize {
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 18px; height: 18px;
+  cursor: nwse-resize;
+  background:
+    linear-gradient(135deg,
+      transparent 40%,
+      var(--fucsia-soft) 40%, var(--fucsia-soft) 55%,
+      transparent 55%,
+      transparent 65%,
+      var(--fucsia-soft) 65%, var(--fucsia-soft) 80%,
+      transparent 80%
+    );
+  border-radius: 0 0 8px 0;
+  opacity: .6;
+  transition: opacity .2s;
+  touch-action: none;
+}
+#popup-resize:hover { opacity: 1; }
+
+/* Botón reabrir — aparece cuando el popup está cerrado */
+#printing-reopen {
+  position: fixed;
+  top: 50%;
+  right: 60px;
+  transform: translateY(-50%) scale(0);
+  transform-origin: right center;
+  background: linear-gradient(145deg,#1a0012,#050507);
+  border: 2px solid var(--fucsia);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-family: "Capricus"; font-size: 11px;
+  color: var(--fucsia);
+  cursor: pointer;
+  z-index: 600;
+  box-shadow: 0 0 12px var(--fucsia);
+  transition: transform .3s cubic-bezier(.68,-.55,.27,1.55), box-shadow .2s;
+  white-space: nowrap;
+}
+#printing-reopen.show { transform: translateY(-50%) scale(1); }
+#printing-reopen:hover { box-shadow: 0 0 20px var(--fucsia); }
+
+/* CONTACT */
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.contact-card {
+  background: var(--gris); border: 2px solid var(--fucsia); border-radius: 12px;
+  padding: 22px 18px; text-align: center; color: var(--fucsia-soft);
+  box-shadow: 0 0 12px var(--fucsia-soft); transition: .3s;
+  width: 200px; flex-shrink: 0;
+}
+.contact-card:hover { box-shadow: 0 0 24px var(--fucsia); transform: translateY(-5px); }
+.contact-card h3 { color: var(--fucsia); margin-bottom: 8px; font-family: "Capricus"; font-size: 16px; }
+.contact-card p { font-size: 13px; line-height: 1.5; word-break: break-word; }
+
+/* Contact intro */
+.contact-intro {
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.7);
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+.contact-intro strong { color: var(--fucsia-soft); }
+
+/* Contact sparks (reutiliza welcome-sparks) */
+.contact-sparks {
+  position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden;
+}
+.contact-sparks span {
+  position: absolute;
+  font-size: 14px;
+  color: var(--fucsia);
+  opacity: 0;
+  animation: sparkFloat 4s ease-in-out infinite;
+}
+.contact-sparks span:nth-child(1) { left:5%;  top:25%; animation-delay:0s;    font-size:11px; }
+.contact-sparks span:nth-child(2) { left:90%; top:10%; animation-delay:.9s;   font-size:15px; }
+.contact-sparks span:nth-child(3) { left:12%; top:75%; animation-delay:1.6s;  font-size:10px; }
+.contact-sparks span:nth-child(4) { left:80%; top:70%; animation-delay:2.3s;  font-size:13px; }
+.contact-sparks span:nth-child(5) { left:50%; top:90%; animation-delay:.4s;   font-size:14px; }
+.contact-sparks span:nth-child(6) { left:95%; top:50%; animation-delay:1.9s;  font-size:10px; }
+.contact-sparks span:nth-child(7) { left:2%;  top:55%; animation-delay:2.7s;  font-size:12px; }
+.contact-sparks span:nth-child(8) { left:45%; top:3%;  animation-delay:3.2s;  font-size:11px; }
+
+/* TASKBAR */
+.taskbar {
+  position:fixed; bottom:0; left:0; width:100%;
+  height:var(--taskbar-h);
+  background:linear-gradient(120deg,var(--fucsia),#111,var(--fucsia));
+  border-top:2px solid var(--fucsia);
+  display:flex; align-items:center; justify-content:center; gap:12px; z-index:400;
+}
+.taskbar-btn {
+  width:52px; height:38px;
+  border:2px solid var(--fucsia-soft); background:black;
+  color:var(--fucsia); font-size:18px; border-radius:50px; cursor:pointer;
+  transition:transform .15s, box-shadow .15s;
+}
+.taskbar-btn:hover { transform:scale(1.12); box-shadow:0 0 10px var(--fucsia); }
+
+/* ─── PANTALLAS GRANDES ─── */
+@media (min-width: 1400px) {
+  :root { --sidebar-w:270px; }
+  .window { max-width:1300px; }
+  .bio { font-size:13px; }
+  .tabs button { font-size:15px; padding:10px 8px; }
+}
+
+/* ═══════════════════════════════════
+   MÓVIL — sidebar se convierte en
+   drawer FUERA del DOM del window,
+   manejado por JS (appendChild a body)
+   ═══════════════════════════════════ */
+@media (max-width: 768px) {
+  :root { --titlebar-h:46px; --taskbar-h:54px; }
+
+  body { cursor: auto; }
+  #heart-cursor { display: none; }
+
+  .main { padding: 10px 8px calc(var(--taskbar-h) + 16px); }
+
+  .window {
+    height: auto;
+    min-height: unset;
+    flex-direction: column;
+    border-width: 4px;
+  }
+
+  /* Cuando está en modo drawer (clase añadida por JS) */
+  .profile.drawer {
+    position: fixed !important;
+    top: 0 !important;
+    left: -100vw !important;
+    width: min(78vw, 270px) !important;
+    height: 100dvh !important;
+    min-width: unset !important;
+    margin-top: 0 !important;
+    padding: 18px 16px 40px !important;
+    border-right: 3px solid var(--fucsia) !important;
+    box-shadow: 8px 0 40px rgba(255,46,159,.5) !important;
+    z-index: 9999 !important;
+    transition: left .3s cubic-bezier(.4,0,.2,1) !important;
+    overflow-y: auto !important;
+    background: #0b0007 !important;
+    border-radius: 0 !important;
+  }
+  .profile.drawer.open {
+    left: 0 !important;
+  }
+
+  .logo-floating { width:56px; height:56px; }
+  .site-title    { font-size:11px; margin-left:40px; }
+
+  .panel { margin-top: var(--titlebar-h); padding: 16px 12px; min-height: 60vh; }
+
+  /* Botón abrir menú */
+  .open-menu-btn {
+    display: inline-flex;
+    align-items: center; gap: 8px;
+    margin-top: 22px;
+    background: var(--negro);
+    color: var(--fucsia);
+    border: 2px solid var(--fucsia);
+    padding: 12px 22px;
+    font-family: "Capricus"; font-size: 14px;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--fucsia-soft);
+    border-radius: 6px;
+    transition: transform .15s, background .15s;
+  }
+  .open-menu-btn:active { background: var(--fucsia); color: black; transform: scale(.97); }
+
+  .back-btn { display: inline-flex; }
+
+  /* Overlay */
+  #mob-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.75);
+    z-index: 9998;
+    touch-action: none;
+  }
+  #mob-overlay.visible { display: block; }
+
+  #printing-reopen {
+    right: 10px;
+    top: auto;
+    bottom: calc(var(--taskbar-h) + 56px);
+    transform: scale(0);
+  }
+  #printing-reopen.show { transform: scale(1); }
+
+  .price-grid   { grid-template-columns: 1fr; }
+  .contact-grid { justify-content: center; }
+  .contact-card { width: calc(50% - 7px); }
+  .taskbar-btn  { width:44px; height:34px; font-size:16px; }
+
+  #printing-popup {
+    top: auto;
+    bottom: calc(var(--taskbar-h) + 10px);
+    right: 10px;
+    transform: scale(0);
+    transform-origin: bottom right;
+    width: min(240px, 90vw);
+  }
+  #printing-popup.show { transform: scale(1); }
+}
+
+@media (max-width: 390px) {
+  .site-title    { font-size:10px; }
+  .logo-floating { width:46px; height:46px; }
+  .contact-grid  { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<svg id="heart-cursor" viewBox="0 0 32 29">
+  <path fill="#ff2e9f" d="M23.6,0c-3,0-5.4,1.8-6.6,3.8C15.8,1.8,13.4,0,10.4,0C4.6,0,0,4.6,0,10.4C0,21.4,16,29,16,29S32,21.4,32,10.4C32,4.6,27.4,0,23.6,0z"/>
+</svg>
+
+<div class="boot" id="boot">
+  <div class="boot-sparks" aria-hidden="true">
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+    <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+  </div>
+  <div class="boot-title">Lulu_is_epi OS</div>
+  <div class="boot-box">
+    <div class="boot-text">Loading your app...</div>
+    <div class="progress"><div class="progress-bar"></div></div>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="window" id="window">
+
+    <div class="logo-floating">
+      <img src="lulu-is-epi-is-calling.png" alt="Logo">
+    </div>
+    <div class="titlebar">
+      <span class="site-title">Lulu_Is_Epi Portfolio.exe</span>
+    </div>
+
+    <!-- SIDEBAR: en desktop vive aquí. En móvil JS lo mueve a body -->
+    <div class="profile" id="sidebar">
+      <img src="tszvq895-400x400.jpg" class="profile-pic" alt="Lulu Is Epi">
+      <h3>@Lulu_Is_Epi</h3>
+      <p class="bio">Hi, I'm Lulu_Is_Epi 👾<br>Welcome to my portfolio!<br>
+        I'm a digital artist who also works traditionally. I do illustrations for card alters, prints, PFPs, and more.<br>
+        If you want to know more, here's everything you need!</p>
+      <div class="tabs">
+        <button onclick="showPanel('works')"   id="tab-works"  >❥ My Work! ✧</button>
+        <button onclick="showPanel('contact')" id="tab-contact">❥ Contact me!</button>
+      </div>
+    </div>
+
+    <div class="panel" id="panel">
+      <div class="welcome-screen">
+        <div class="welcome-avatar">
+          <img src="tszvq895-400x400.jpg" alt="Lulu Is Epi">
+          <div class="welcome-ring"></div>
+        </div>
+        <div class="welcome-name">Lulu_Is_Epi</div>
+        <div class="welcome-tagline">✦ digital artist · card alters · prints · PFPs ✦</div>
+        <div class="welcome-divider"></div>
+        <p class="welcome-desc">commissions open! ♡<br>pick a section to explore ↙</p>
+        <button class="open-menu-btn" id="openMenuBtn" onclick="openDrawer()">☰ Open Menu ✧</button>
+        <div class="welcome-sparks" aria-hidden="true">
+          <span>✧</span><span>❤</span><span>✦</span><span>✩</span><span>♡</span><span>✧</span><span>❤</span><span>✦</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Overlay móvil — DIRECTO en body, fuera de todo -->
+<div id="mob-overlay" onclick="closeDrawer()"></div>
+
+<!-- Lightbox -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="Lightbox">
+</div>
+
+<div id="printing-popup">
+  <div class="popup-bar" id="popup-bar">
+    <span class="popup-bar-title">🖨️ Printing</span>
+    <button class="popup-close" onclick="closePopup()" title="cerrar">✕</button>
+  </div>
+  <div class="popup-body">
+    <h3>Printing (Optional)</h3>
+    <table>
+      <tr><td>Printing Cost</td><td>2€</td></tr>
+      <tr><td>Shipping</td><td>Separate</td></tr>
+    </table>
+  </div>
+  <div id="popup-resize" title="Resize"></div>
+</div>
+<button id="printing-reopen" onclick="reopenPopup()">🖨️ Printing ✧</button>
+
+<div class="taskbar">
+  <button class="taskbar-btn">🖌️</button>
+  <button class="taskbar-btn">🐱</button>
+  <button class="taskbar-btn">⚡</button>
+</div>
+
+<script>
+const sidebar  = document.getElementById("sidebar");
+const overlay  = document.getElementById("mob-overlay");
+const window_  = document.getElementById("window");
+let isMobile   = false;
+let drawerMounted = false;
+
+/* ── Detectar móvil y montar/desmontar el drawer ── */
+function checkMobile() {
+  const mobile = window.innerWidth <= 768;
+
+  if (mobile && !isMobile) {
+    // Pasar a modo móvil: sacar sidebar del window y ponerlo en body
+    isMobile = true;
+    if (!drawerMounted) {
+      // Insertar botón cerrar AL FINAL (debajo de tabs)
+      const closeBtn = document.createElement("button");
+      closeBtn.id = "close-drawer-btn";
+      closeBtn.textContent = "✕ cerrar";
+      closeBtn.onclick = closeDrawer;
+      sidebar.appendChild(closeBtn);
+      drawerMounted = true;
+    }
+    document.body.appendChild(sidebar);
+    sidebar.classList.add("drawer");
+  }
+
+  if (!mobile && isMobile) {
+    // Volver a desktop: meter el sidebar de vuelta en el window
+    isMobile = false;
+    sidebar.classList.remove("drawer", "open");
+    overlay.classList.remove("visible");
+    // Insertar antes del panel
+    const panel = document.getElementById("panel");
+    window_.insertBefore(sidebar, panel);
+  }
+}
+
+function openDrawer() {
+  sidebar.classList.add("open");
+  overlay.classList.add("visible");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("visible");
+  document.body.style.overflow = "";
+}
+
+/* ── Boot ── */
+setTimeout(() => {
+  document.getElementById("boot").classList.add("hide");
+  document.getElementById("main").classList.add("show");
+  checkMobile();
+}, 3400);
+
+window.addEventListener("resize", checkMobile);
+
+/* ── Back ── */
+function goBack() {
+  const panel = document.getElementById("panel");
+  document.getElementById("printing-popup").classList.remove("show");
+  ["works","contact"].forEach(t =>
+    document.getElementById("tab-" + t).classList.remove("active")
+  );
+  panel.innerHTML = `
+    <div class="welcome-screen">
+      <div class="welcome-avatar">
+        <img src="tszvq895-400x400.jpg" alt="Lulu Is Epi">
+        <div class="welcome-ring"></div>
+      </div>
+      <div class="welcome-name">Lulu_Is_Epi</div>
+      <div class="welcome-tagline">✦ digital artist · card alters · prints · PFPs ✦</div>
+      <div class="welcome-divider"></div>
+      <p class="welcome-desc">commissions open! ♡<br>pick a section to explore ↙</p>
+      <button class="open-menu-btn" onclick="openDrawer()">☰ Open Menu ✧</button>
+      <div class="welcome-sparks" aria-hidden="true">
+        <span>✧</span><span>❤</span><span>✦</span><span>✩</span><span>♡</span><span>✧</span><span>❤</span><span>✦</span>
+      </div>
+    </div>`;
+}
+
+/* ── Tabs ── */
+function setActiveTab(id) {
+  ["works","contact"].forEach(t =>
+    document.getElementById("tab-" + t).classList.toggle("active", t === id)
+  );
+}
+
+/* ── Panel ── */
+function showPanel(section) {
+  const panel    = document.getElementById("panel");
+  const printing = document.getElementById("printing-popup");
+  printing.classList.remove("show");
+  setActiveTab(section);
+  if (isMobile) closeDrawer();
+
+  // (prices tab removed)
+
+  if (section === "works") {
+    const works = [
+      { src: "Asuka.png",      alt: "Asuka" },
+      { src: "Eva.png",        alt: "Eva" },
+      { src: "Margarita.png",  alt: "Señora Margarita" },
+      { src: "Vren.png",       alt: "Vren" },
+      { src: "meow.png",   alt: "Alter Giada Font of Hope"},
+      { src: "Saproling.png",  alt: "Saproling" },
+      { src: "PngTuber.png",   alt: "PNGtuber" },
+      { src: "Lolth.jpeg",     alt: "Lolth" },
+      { src: "Jhinyuumi.jpeg", alt: "Jhin y Yuumi" },
+      { src: "comisiondain.jpeg",   alt: "Comisión"},
+      { src: "comisiondain2.png",   alt: "Comisión"},
+      { src: "Logomaricommander.png",   alt: "Logo"},
+      { src: "Melanie.jpeg",   alt: "Retrato"},
+      { src: "Xarah.png",   alt: "Retrato"},
+      { src: "Tinka.jpeg",   alt: "Tinkaton Smough"},
+    ];
+
+    const itemsHTML = works.map(w =>
+      `<a class="gallery-item" href="${w.link}" target="_blank" onclick="openLightbox('${w.src}'); return false;">
+        <img src="${w.src}" alt="${w.alt}" loading="lazy">
+      </a>`
+    ).join("");
+
+    panel.innerHTML = `
+      <button class="back-btn" onclick="goBack()">← back</button>
+      <h2>˚₊·—̳͟͞͞♡ My Work!</h2>
+      <div class="works-gallery">${itemsHTML}</div>`;
+  }
+
+
+  if (section === "contact") {
+    panel.innerHTML = `
+      <button class="back-btn" onclick="goBack()">← back</button>
+      <h2>˚₊·—̳͟͞͞♡ Contact</h2>
+      <p class="contact-intro">
+        Got questions or want to commission something? ♡<br>
+        <strong>Don't be shy</strong> — reach out through any of these channels and I'll get back to you as soon as possible.<br>
+        Tell me your idea and let's make it happen together ✦
+      </p>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Discord</h3><p>lulu.is.epi</p></div>
+        <div class="contact-card"><h3>Instagram</h3><p>@lulu.is.drawing</p></div>
+        <div class="contact-card"><h3>Twitter / X</h3><p>@Lulu_is_drawing</p><p>@Lulu_is_drawing</p></div>
+        <div class="contact-card"><h3>Email</h3><p>carmona.calvo2006@gmail.com</p></div>
+      </div>
+      <div class="contact-sparks" aria-hidden="true">
+        <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+        <span>❤</span><span>♡</span><span>❤</span><span>♡</span>
+      </div>`;
+  }
+}
+
+/* ── Printing popup: drag (mouse+touch), resize, close, reopen ── */
+(function(){
+  const popup  = document.getElementById("printing-popup");
+  const bar    = document.getElementById("popup-bar");
+  const reopen = document.getElementById("printing-reopen");
+  let pinned = false; // true cuando ya se fijó con left/top inline
+
+  /* ── helpers ── */
+  function pin() {
+    if (pinned) return;
+    const r = popup.getBoundingClientRect();
+    popup.style.left      = r.left + "px";
+    popup.style.top       = r.top  + "px";
+    popup.style.right     = "auto";
+    popup.style.transform = "scale(1)";
+    popup.style.transition = "none";
+    pinned = true;
+  }
+
+  /* ── cerrar / reabrir ── */
+  window.closePopup = function() {
+    popup.style.transition = "transform .35s ease";
+    popup.style.transform  = "scale(0)";
+    reopen.classList.add("show");
+    setTimeout(() => { popup.style.transition = ""; }, 380);
+  };
+
+  window.reopenPopup = function() {
+    reopen.classList.remove("show");
+    popup.style.transition = "transform .35s cubic-bezier(.68,-.55,.27,1.55)";
+    popup.style.transform  = "scale(1)";
+    setTimeout(() => { popup.style.transition = ""; }, 380);
+  };
+
+  /* ════════════════════════════
+     DRAG — barra superior
+  ════════════════════════════ */
+  let dragActive = false, dragSX = 0, dragSY = 0, dragOX = 0, dragOY = 0;
+
+  function dragStart(cx, cy) {
+    pin();
+    dragActive = true;
+    dragSX = cx; dragSY = cy;
+    dragOX = parseFloat(popup.style.left);
+    dragOY = parseFloat(popup.style.top);
+    popup.classList.add("dragging");
+    popup.style.transition = "none";
+  }
+  function dragMove(cx, cy) {
+    if (!dragActive) return;
+    popup.style.left = (dragOX + cx - dragSX) + "px";
+    popup.style.top  = (dragOY + cy - dragSY) + "px";
+  }
+  function dragEnd() {
+    dragActive = false;
+    popup.classList.remove("dragging");
+  }
+
+  // Mouse
+  bar.addEventListener("mousedown",  e => { e.preventDefault(); dragStart(e.clientX, e.clientY); });
+  document.addEventListener("mousemove", e => dragMove(e.clientX, e.clientY));
+  document.addEventListener("mouseup",   dragEnd);
+
+  // Touch
+  bar.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    dragStart(t.clientX, t.clientY);
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!dragActive) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    dragMove(t.clientX, t.clientY);
+  }, { passive: false });
+  document.addEventListener("touchend", dragEnd);
+
+  /* ════════════════════════════
+     RESIZE — esquina inferior derecha
+  ════════════════════════════ */
+  const handle = document.getElementById("popup-resize");
+  let resizeActive = false, resSX = 0, resSY = 0, resOW = 0, resOH = 0;
+
+  function resizeStart(cx, cy) {
+    pin();
+    resizeActive = true;
+    resSX = cx; resSY = cy;
+    resOW = popup.offsetWidth;
+    resOH = popup.offsetHeight;
+    popup.style.transition = "none";
+  }
+  function resizeMove(cx, cy) {
+    if (!resizeActive) return;
+    const nw = Math.max(200, resOW + cx - resSX);
+    const nh = Math.max(120, resOH + cy - resSY);
+    popup.style.width  = nw + "px";
+    popup.style.height = nh + "px";
+  }
+  function resizeEnd() { resizeActive = false; }
+
+  // Mouse
+  handle.addEventListener("mousedown",  e => { e.preventDefault(); e.stopPropagation(); resizeStart(e.clientX, e.clientY); });
+  document.addEventListener("mousemove", e => resizeMove(e.clientX, e.clientY));
+  document.addEventListener("mouseup",   resizeEnd);
+
+  // Touch
+  handle.addEventListener("touchstart", e => {
+    e.stopPropagation();
+    const t = e.touches[0];
+    resizeStart(t.clientX, t.clientY);
+  }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (!resizeActive) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    resizeMove(t.clientX, t.clientY);
+  }, { passive: false });
+  document.addEventListener("touchend", resizeEnd);
+})();
+
+/* ── Lightbox ── */
+function openLightbox(src) {
+  document.getElementById("lightbox-img").src = src;
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+const cur = document.getElementById("heart-cursor");
+let lastT = 0;
+document.addEventListener("mousemove", e => {
+  cur.style.left = e.clientX + "px";
+  cur.style.top  = e.clientY + "px";
+  const now = Date.now();
+  if (now - lastT > 110) {
+    const t = document.createElement("div");
+    t.className = "trail"; t.innerHTML = "❤";
+    t.style.left = e.clientX + "px";
+    t.style.top  = e.clientY + "px";
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 1000);
+    lastT = now;
+  }
+});
+</script>
+</body>
+</html>
